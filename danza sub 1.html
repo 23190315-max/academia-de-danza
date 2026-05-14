@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🩰 Academia de Danza Ballet "Étoile" | Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-ballet: #f4a7bb;
+            --rosa-palido: #fce4ec;
+            --rosa-medio: #e8b4c8;
+            --dorado: #c9a84c;
+            --dorado-claro: #e0c97f;
+            --blanco: #fffafb;
+            --gris-suave: #f5f0f2;
+            --gris-oscuro: #4a3f42;
+            --texto: #3d2c30;
+            --sombra: 0 6px 25px rgba(0, 0, 0, 0.08);
+            --sombra-dorada: 0 4px 20px rgba(201, 168, 76, 0.25);
+            --borde-dorado: 2px solid var(--dorado);
+            --transicion: all 0.3s ease;
+        }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gris-suave);
+            color: var(--texto);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(244, 167, 187, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 75%, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 50%, rgba(232, 180, 200, 0.04) 0%, transparent 70%);
+            background-attachment: fixed;
+        }
+        .marquesina-container {
+            background: linear-gradient(135deg, #3d2c30 0%, #5a3d45 40%, #3d2c30 100%);
+            padding: 10px 0;
+            border-bottom: 3px solid var(--dorado);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .marquesina-container marquee {
+            color: var(--dorado-claro);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; letter-spacing: 2px; font-style: italic; font-weight: 500;
+        }
+        .marquesina-container marquee span { margin: 0 35px; color: var(--blanco); }
+        .marquesina-container .emoji-separador { color: var(--rosa-ballet); margin: 0 10px; font-style: normal; }
+        header {
+            background: var(--blanco);
+            text-align: center; padding: 30px 20px 15px;
+            box-shadow: var(--sombra); position: relative; border-bottom: 1px solid var(--rosa-medio);
+        }
+        header .logo-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem; font-weight: 700; color: #3d2c30; letter-spacing: 3px; margin-bottom: 5px;
+        }
+        header .logo-titulo .icono-bailarina { display: inline-block; font-size: 2.8rem; animation: flotar 3s ease-in-out infinite; }
+        @keyframes flotar { 0%,100%{transform: translateY(0);} 50%{transform: translateY(-12px);} }
+        header .subtitulo { font-family: 'Playfair Display', serif; font-style: italic; color: var(--dorado); font-size: 1.2rem; letter-spacing: 4px; font-weight: 400;}
+        nav {
+            background: var(--blanco); padding: 12px 0; text-align: center;
+            border-bottom: 2px solid var(--rosa-palido); position: sticky; top: 52px; z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        nav a {
+            display: inline-block; margin: 5px 14px; text-decoration: none; color: var(--gris-oscuro);
+            font-weight: 500; font-size: 0.85rem; letter-spacing: 1px; padding: 8px 16px;
+            border-radius: 25px; transition: var(--transicion); text-transform: uppercase;
+        }
+        nav a:hover, nav a.activo { background: var(--rosa-palido); color: #3d2c30; box-shadow: 0 3px 12px rgba(244,167,187,0.4); transform: translateY(-2px); }
+        nav a.externo { border: 1.5px dashed var(--dorado); color: var(--dorado); font-weight: 600; }
+
+        nav a.externo:hover { background: var(--dorado); color: #fff; border-color: var(--dorado); box-shadow: var(--sombra-dorada); }
+        .contenedor { max-width: 1100px; margin: 0 auto; padding: 25px 20px; }
+        section {
+            background: var(--blanco); border-radius: 16px; padding: 35px 30px; margin-bottom: 35px;
+            box-shadow: var(--sombra); border: 1px solid transparent; transition: var(--transicion);
+            scroll-margin-top: 140px;
+        }
+        section:hover { border-color: var(--rosa-medio); box-shadow: 0 10px 35px rgba(0,0,0,0.1); }
+        section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #3d2c30; margin-bottom: 20px; position: relative; display: inline-block; letter-spacing: 2px; }
+        section h2::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 60px; height: 3px; background: var(--dorado); border-radius: 2px; transition: width 0.4s ease; }
+        section:hover h2::after { width: 100%; }
+        .tabla-contenedor { overflow-x: auto; border-radius: 12px; border: 1px solid var(--rosa-medio); }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.95rem; }
+        table thead { background: linear-gradient(135deg, #3d2c30, #5a3d45); color: var(--blanco); }
+        table thead th { padding: 15px 12px; letter-spacing: 1px; font-weight: 500; text-transform: uppercase; font-size: 0.85rem; }
+        table tbody td { padding: 14px 12px; text-align: center; border-bottom: 1px solid var(--rosa-palido); transition: var(--transicion); }
+        table tbody tr { transition: var(--transicion); }
+        table tbody tr:hover { background: var(--rosa-palido); transform: scale(1.01); }
+        table tbody tr:nth-child(even) { background: #fdf8f9; }
+        table tbody tr:nth-child(even):hover { background: var(--rosa-palido); }
+        .badge-nivel { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+        .badge-principiante { background: #e8f5e9; color: #2e7d32; }
+        .badge-intermedio { background: #fff3e0; color: #e65100; }
+        .badge-avanzado { background: #fce4ec; color: #c62828; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        form .campo-completo { grid-column: 1 / -1; }
+        form label { display: block; font-weight: 600; margin-bottom: 5px; color: var(--gris-oscuro); letter-spacing: 0.5px; font-size: 0.9rem; }
+        form input, form select, form textarea { width: 100%; padding: 12px 16px; border: 2px solid #e8dce0; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; transition: var(--transicion); background: #fdfcfc; color: var(--texto); }
+        form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--rosa-ballet); box-shadow: 0 0 0 4px rgba(244,167,187,0.15); background: #fff; }
+        form textarea { resize: vertical; min-height: 120px; }
+        form button { grid-column: 1 / -1; padding: 15px 30px; background: linear-gradient(135deg, var(--dorado), #b8943a); color: #fff; border: none; border-radius: 30px; font-size: 1rem; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: var(--transicion); text-transform: uppercase; font-family: 'Montserrat', sans-serif; box-shadow: var(--sombra-dorada); }
+        form button:hover { background: linear-gradient(135deg, #b8943a, #9a7b2f); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            border: 3px solid var(--rosa-palido);
+            background: #000;
+        }
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 11px;
+        }
+        .audio-wrapper { background: linear-gradient(135deg, #fdf8f9, var(--rosa-palido)); border-radius: 14px; padding: 25px; text-align: center; border: 2px solid var(--rosa-medio); box-shadow: var(--sombra); }
+        .audio-wrapper audio { width: 100%; max-width: 500px; border-radius: 30px; }
+        .audio-wrapper p { margin-top: 10px; font-style: italic; color: var(--gris-oscuro); font-family: 'Playfair Display', serif; }
+        footer { background: #3d2c30; color: #d5c4c8; text-align: center; padding: 25px 20px; letter-spacing: 1px; font-size: 0.9rem; border-top: 4px solid var(--dorado); margin-top: 20px; }
+        footer .redes-sociales { margin-bottom: 15px; }
+        footer .redes-sociales a { display: inline-block; margin: 0 12px; color: var(--dorado-claro); text-decoration: none; font-weight: 600; font-size: 1rem; transition: var(--transicion); padding: 8px 16px; border-radius: 20px; border: 1px solid transparent; }
+        footer .redes-sociales a:hover { color: #fff; border-color: var(--dorado); background: rgba(201,168,76,0.15); }
+        footer p { margin: 4px 0; }
+        .btn-volver { display: inline-block; margin-top: 15px; padding: 10px 22px; background: var(--rosa-palido); color: #3d2c30; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 0.9rem; transition: var(--transicion); letter-spacing: 1px; border: 1px solid var(--rosa-medio); }
+        .btn-volver:hover { background: var(--rosa-ballet); color: #fff; box-shadow: 0 4px 18px rgba(244,167,187,0.5); transform: translateY(-2px); }
+        @media (max-width: 768px) {
+            header .logo-titulo { font-size: 2rem; }
+            header .subtitulo { font-size: 0.95rem; letter-spacing: 2px; }
+            nav a { margin: 3px 6px; padding: 7px 10px; font-size: 0.75rem; }
+            section { padding: 22px 16px; }
+            section h2 { font-size: 1.5rem; }
+            form { grid-template-columns: 1fr; }
+            table { font-size: 0.8rem; }
+            table thead th, table tbody td { padding: 10px 6px; }
+            .marquesina-container marquee { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body id="inicio">
+
+    <div class="marquesina-container">
+        <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop()" onmouseout="this.start()">
+            <span class="emoji-separador">&nbsp;</span>
+            ✨ ¡Inscripciones abiertas para el nuevo ciclo 2026! ✨
+            <span>|</span>
+            Clases de Ballet Clásico · Contemporáneo · Jazz · Danza Moderna
+            <span>|</span>
+            🎭 Presentación de fin de curso: "El Lago de los Cisnes" — 15 de Diciembre
+            <span>|</span>
+            📍 Academia A49· Avenida Siempre Viva 742
+            <span>|</span>
+            🌟 ¡Primera clase de prueba GRATIS! 🌟
+            <span class="emoji-separador">🩰</span>
+        </marquee>
+    </div>
+
+    <header>
+        <div class="logo-titulo">
+            <span class="icono-bailarina">A49&nbsp;</span> 
+        </div>
+        <p class="subtitulo">Academia de Danza &amp; Ballet</p>
+    </header>
+
+    <nav>
+        <a href="#inicio" class="activo">🏠 Inicio</a>
+        <a href="#horarios">📅 Horarios</a>
+        <a href="#video-section">🎬 Video</a>
+        <a href="#audio-section">🎵 Música</a>
+        <a href="#contacto">📝 Inscripción</a>
+        <a href="file:///D:/Academia de Danza/danza pagina 1.html" class="externo" target="_blank" title="Ir a la página de profesores">👩‍🏫 Profesores →</a>
+    </nav>
+
+<div class="contenedor">
+
+        <section id="bienvenida">
+            <h2>✨ Bienvenidos a la Academia A49</h2>
+            <p style="font-size:1.05rem; margin-bottom:10px;">
+                Desde 1998 formando bailarines con pasión, disciplina y arte. Nuestra academia ofrece un espacio
+                donde la <strong>danza clásica</strong> cobra vida, guiada por profesionales de talla internacional.
+                Aquí, cada alumno descubre su <em>étoile</em> interior.
+            </p>
+            <p>
+                Ofrecemos clases para <strong>todas las edades y niveles</strong>: desde iniciación infantil (a partir de 3 años)
+                hasta clases avanzadas y preprofesionales. También contamos con programas de
+                <strong>danza contemporánea, jazz y ballet fitness</strong>.
+            </p>
+            <a href="#contacto" class="btn-volver" style="margin-top:18px;">👉 Solicita tu clase de prueba gratuita</a>
+        </section>
+
+        <section id="horarios">
+          <h2>📅 Horarios de Clases 2025/2026</h2>
+            <p style="margin-bottom:18px; color:#666;">Consulta nuestros horarios por nivel y edad. Las clases se imparten de <strong>lunes a sábado</strong>.</p>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Horario</th>
+                            <th>Clase</th>
+                            <th>Nivel</th>
+                            <th>Edad</th>
+                            <th>Profesor/a</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lunes</td><td>16:00 – 17:30</td><td>Ballet Clásico</td>
+                            <td><span class="badge-nivel badge-principiante">Principiante</span></td><td>6–9 años</td><td>María Álvarez</td>
+                        </tr>
+                        <tr>
+                            <td>Lunes</td><td>18:00 – 19:30</td><td>Ballet Intermedio</td>
+                            <td><span class="badge-nivel badge-intermedio">Intermedio</span></td><td>10–14 años</td><td>Carlos Ruiz</td>
+                        </tr>
+                        <tr>
+                            <td>Martes</td><td>17:00 – 18:30</td><td>Danza Contemporánea</td>
+                            <td><span class="badge-nivel badge-intermedio">Intermedio</span></td><td>12–16 años</td><td>Laura Benítez</td>
+                        </tr>
+                        <tr>
+                            <td>Miércoles</td><td>16:30 – 18:00</td><td>Ballet Avanzado</td>
+                            <td><span class="badge-nivel badge-avanzado">Avanzado</span></td><td>15–20 años</td><td>Elena Durán</td>
+                        </tr>
+                        <tr>
+                            <td>Jueves</td><td>17:30 – 19:00</td><td>Jazz Dance</td>
+                            <td><span class="badge-nivel badge-principiante">Principiante</span></td><td>8–12 años</td><td>Diego Moreno</td>
+                        </tr>
+                        <tr>
+                            <td>Viernes</td><td>18:30 – 20:00</td><td>Puntas &amp; Repertorio</td>
+                            <td><span class="badge-nivel badge-avanzado">Avanzado</span></td><td>14–22 años</td><td>Elena Durán</td>
+                        </tr>
+                        <tr>
+                            <td>Sábado</td><td>10:00 – 11:30</td><td>Ballet Adultos</td>
+                            <td><span class="badge-nivel badge-principiante">Principiante</span></td><td>+18 años</td><td>María Álvarez</td>
+                        </tr>
+                        <tr>
+                            <td>Sábado</td><td>12:00 – 13:30</td><td>Ballet Fitness</td>
+                            <td><span class="badge-nivel badge-intermedio">Intermedio</span></td><td>+16 años</td><td>Laura Benítez</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top:12px; font-size:0.85rem; color:#888;">* Horarios sujetos a cambios. Consulta disponibilidad en secretaría.</p>
+        </section>
+
+        <section id="video-section">
+            <h2>🎬 Mira la magia del ballet</h2>
+            <p style="margin-bottom:18px;">Disfruta de una actuación especial de nuestra academia.</p>
+            <div class="video-wrapper">
+                <video controls preload="metadata">
+                    <source src="danza ballet video.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+            <p style="margin-top:10px; font-size:0.85rem; color:#777;">🎥 Video local: danza ballet video.mp4</p>
+        </section>
+
+        <section id="audio-section">
+          <h2>🎵 Música para el alma</h2>
+            <p style="margin-bottom:15px;">Escucha una pieza de música clásica ideal para practicar ballet. <em>El vals de las flores</em> de Tchaikovsky.</p>
+            <div class="audio-wrapper">
+                <audio controls preload="metadata">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3c/Pyotr_Ilyich_Tchaikovsky_-_Waltz_of_the_Flowers.ogg/Pyotr_Ilyich_Tchaikovsky_-_Waltz_of_the_Flowers.ogg.mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+                <p>🎼 <strong>Piotr Ilich Tchaikovsky</strong> — <em>El vals de las flores</em> (Fragmento)</p>
+                <p style="font-size:0.8rem; color:#999;">Fuente: Wikimedia Commons / SoundHelix (dominio público).</p>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>📝 Formulario de Inscripción</h2>
+            <p style="margin-bottom:20px;">Completa tus datos y nos pondremos en contacto contigo para confirmar tu <strong>clase de prueba gratuita</strong>.</p>
+            <form action="#" method="post">
+                <div>
+                    <label for="nombre">👤 Nombre completo *</label>
+                  <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div>
+                    <label for="email">📧 Correo electrónico *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="telefono">📞 Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+                <div>
+                    <label for="edad">🎂 Edad del alumno/a</label>
+                    <input type="number" id="edad" name="edad" min="3" max="99">
+                </div>
+                <div>
+                    <label for="clase">🩰 Clase de interés *</label>
+                    <select id="clase" name="clase" required>
+                        <option value="">Selecciona una clase...</option>
+                        <option value="ballet-principiante">Ballet Clásico – Principiante</option>
+                        <option value="ballet-intermedio">Ballet Clásico – Intermedio</option>
+                        <option value="ballet-avanzado">Ballet Clásico – Avanzado</option>
+                        <option value="contemporaneo">Danza Contemporánea</option>
+                        <option value="jazz">Jazz Dance</option>
+                        <option value="puntas">Puntas & Repertorio</option>
+                        <option value="adultos">Ballet Adultos</option>
+                        <option value="fitness">Ballet Fitness</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="experiencia">📊 Experiencia previa</label>
+                    <select id="experiencia" name="experiencia">
+                        <option value="ninguna">Sin experiencia</option>
+                        <option value="poca">Menos de 1 año</option>
+                        <option value="media">1 a 3 años</option>
+                        <option value="mucha">Más de 3 años</option>
+                    </select>
+                </div>
+                <div class="campo-completo">
+                    <label for="mensaje">💬 Mensaje o comentarios</label>
+                    <textarea id="mensaje" name="mensaje"></textarea>
+                </div>
+                <button type="submit">✨ Enviar Solicitud ✨</button>
+            </form>
+        </section>
+
+        <div style="text-align:center;">
+            <a href="#inicio" class="btn-volver">⬆ Volver al inicio</a>
+        </div>
+    </div>
+
+    <footer id="redes-sociales">
+<p>Academia de Danza A49—Avenida Siempre Viva 742</p>
+        <p>+52 656 320 5660</p>
+</footer>
+</body>
+</html>

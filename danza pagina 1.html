@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👩‍🏫 Profesores | Academia de Danza Ballet "Étoile"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-ballet: #f4a7bb;
+            --rosa-palido: #fce4ec;
+            --rosa-medio: #e8b4c8;
+            --dorado: #c9a84c;
+            --dorado-claro: #e0c97f;
+            --blanco: #fffafb;
+            --gris-suave: #f5f0f2;
+            --gris-oscuro: #4a3f42;
+            --texto: #3d2c30;
+            --sombra: 0 6px 25px rgba(0,0,0,0.08);
+            --sombra-dorada: 0 4px 20px rgba(201,168,76,0.25);
+            --transicion: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gris-suave);
+            color: var(--texto);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(244,167,187,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.05) 0%, transparent 55%);
+            background-attachment: fixed;
+        }
+        .marquesina-container {
+            background: linear-gradient(135deg, #3d2c30, #5a3d45, #3d2c30);
+            padding: 10px 0; border-bottom: 3px solid var(--dorado);
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+        .marquesina-container marquee {
+            color: var(--dorado-claro); font-family: 'Playfair Display', serif;
+            font-size: 1.05rem; letter-spacing: 2px; font-style: italic;
+        }
+        .marquesina-container marquee span { margin: 0 30px; color: #fff; }
+        header {
+            background: var(--blanco); text-align: center; padding: 25px 20px 12px;
+            box-shadow: var(--sombra); border-bottom: 1px solid var(--rosa-medio);
+        }
+        header .logo-titulo { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; letter-spacing: 2px; color: #3d2c30; }
+        header .subtitulo { font-family: 'Playfair Display', serif; font-style: italic; color: var(--dorado); letter-spacing: 3px; font-size: 1.1rem; }
+        nav {
+            background: var(--blanco); padding: 12px 0; text-align: center;
+            border-bottom: 2px solid var(--rosa-palido); position: sticky; top: 50px; z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        nav a {
+            display: inline-block; margin: 5px 12px; text-decoration: none; color: var(--gris-oscuro);
+            font-weight: 500; padding: 8px 16px; border-radius: 25px; transition: var(--transicion);
+            text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;
+        }
+        nav a:hover, nav a.activo { background: var(--rosa-palido); color: #3d2c30; box-shadow: 0 3px 12px rgba(244,167,187,0.4); transform: translateY(-2px); }
+        nav a.externo { border: 1.5px dashed var(--dorado); color: var(--dorado); font-weight: 600; }
+        nav a.externo:hover { background: var(--dorado); color: #fff; border-color: var(--dorado); box-shadow: var(--sombra-dorada); }
+        .contenedor { max-width: 1050px; margin: 0 auto; padding: 25px 20px; }
+        section {
+            background: var(--blanco); border-radius: 16px; padding: 35px 30px; margin-bottom: 35px;
+            box-shadow: var(--sombra); border: 1px solid transparent; transition: var(--transicion);
+            scroll-margin-top: 135px;
+        }
+        section:hover { border-color: var(--rosa-medio); box-shadow: 0 10px 35px rgba(0,0,0,0.1); }
+        section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #3d2c30; margin-bottom: 20px; position: relative; display: inline-block; letter-spacing: 2px; }
+        section h2::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 50px; height: 3px; background: var(--dorado); border-radius: 2px; transition: width 0.4s ease; }
+        section:hover h2::after { width: 100%; }
+        .tabla-contenedor { overflow-x: auto; border-radius: 12px; border: 1px solid var(--rosa-medio); }
+        table { width: 100%; border-collapse: collapse; min-width: 550px; font-size: 0.9rem; }
+        table thead { background: linear-gradient(135deg, #3d2c30, #5a3d45); color: #fff; }
+        table thead th { padding: 14px 10px; letter-spacing: 1px; font-weight: 500; text-transform: uppercase; font-size: 0.8rem; }
+        table tbody td { padding: 13px 10px; text-align: center; border-bottom: 1px solid var(--rosa-palido); transition: var(--transicion); }
+        table tbody tr:hover { background: var(--rosa-palido); transform: scale(1.01); }
+        table tbody tr:nth-child(even) { background: #fdf8f9; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        form .campo-completo { grid-column: 1 / -1; }
+        form label { display: block; font-weight: 600; margin-bottom: 4px; color: var(--gris-oscuro); font-size: 0.9rem; }
+        form input, form select, form textarea { width: 100%; padding: 11px 15px; border: 2px solid #e8dce0; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; transition: var(--transicion); background: #fdfcfc; }
+        form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--rosa-ballet); box-shadow: 0 0 0 4px rgba(244,167,187,0.12); background: #fff; }
+        form textarea { resize: vertical; min-height: 100px; }
+        form button { grid-column: 1 / -1; padding: 14px 25px; background: linear-gradient(135deg, var(--dorado), #b8943a); color: #fff; border: none; border-radius: 30px; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: var(--transicion); text-transform: uppercase; font-family: 'Montserrat', sans-serif; box-shadow: var(--sombra-dorada); }
+        form button:hover { background: linear-gradient(135deg, #b8943a, #9a7b2f); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; box-shadow: var(--sombra); border: 3px solid var(--rosa-palido); background: #000; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 11px; }
+        .audio-wrapper { background: linear-gradient(135deg, #fdf8f9, var(--rosa-palido)); border-radius: 14px; padding: 25px; text-align: center; border: 2px solid var(--rosa-medio); box-shadow: var(--sombra); }
+        .audio-wrapper audio { width: 100%; max-width: 500px; border-radius: 30px; }
+        .audio-wrapper p { margin-top: 8px; font-style: italic; color: var(--gris-oscuro); font-family: 'Playfair Display', serif; }
+        footer { background: #3d2c30; color: #d5c4c8; text-align: center; padding: 22px 20px; letter-spacing: 1px; font-size: 0.9rem; border-top: 4px solid var(--dorado); margin-top: 20px; }
+        footer a { color: var(--dorado-claro); text-decoration: none; font-weight: 600; transition: var(--transicion); }
+        footer a:hover { color: #fff; }
+        .btn-volver { display: inline-block; margin-top: 15px; padding: 10px 22px; background: var(--rosa-palido); color: #3d2c30; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 0.9rem; transition: var(--transicion); letter-spacing: 1px; border: 1px solid var(--rosa-medio); }
+        .btn-volver:hover { background: var(--rosa-ballet); color: #fff; box-shadow: 0 4px 18px rgba(244,167,187,0.5); transform: translateY(-2px); }
+        @media (max-width: 768px) {
+            header .logo-titulo { font-size: 1.8rem; }
+            nav a { margin: 3px 5px; padding: 6px 9px; font-size: 0.7rem; }
+            section { padding: 22px 16px; }
+            section h2 { font-size: 1.5rem; }
+            form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body id="inicio-profesores">
+
+<div class="marquesina-container">
+        <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop()" onmouseout="this.start()">
+            🩰 Conoce a nuestro equipo docente — Más de 20 años de experiencia formando bailarines —
+            <span>|</span> Masterclasses mensuales con bailarines invitados —
+            <span>|</span> 🌟 Preparación para exámenes oficiales de la Royal Academy of Dance 🌟
+            <span>|</span> ¡Tu sueño empieza aquí! 🩰
+        </marquee>
+    </div>
+
+    <header>
+        <div class="logo-titulo">Nuestro Equipo</div>
+        <p class="subtitulo">Academia de Danza Ballet "A49"</p>
+    </header>
+
+    <nav>
+        <a href="file:///D:/Academia%20de%20Danza/danza%20sub%201.html" class="externo" title="Volver a la página principal">🏠 Inicio Academia</a>
+        <a href="#profesores" class="activo">👥 Profesores</a>
+        <a href="#tabla-precios">💰 Precios</a>
+        <a href="#video-profe">🎬 Video</a>
+        <a href="#audio-profe">🎵 Audio</a>
+        <a href="#resena">⭐ Reseña</a>
+    </nav>
+
+<div class="contenedor">
+
+        <section id="profesores">
+            <h2>👥 Nuestros Profesores</h2>
+            <p style="margin-bottom:18px;">Contamos con un equipo de profesionales titulados, apasionados por la enseñanza y con amplia trayectoria en compañías internacionales.</p>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr><th>Profesor/a</th><th>Especialidad</th><th>Formación</th><th>Años de experiencia</th><th>Idiomas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>María Álvarez</strong></td><td>Ballet Clásico (Infantil)</td><td>Royal Academy of Dance</td><td>18 años</td><td>Español, Inglés</td></tr>
+                        <tr><td><strong>Carlos Ruiz</strong></td><td>Ballet Clásico (Intermedio)</td><td>Escuela Nacional de Ballet de Cuba</td><td>22 años</td><td>Español, Inglés, Francés</td></tr>
+                        <tr><td><strong>Elena Durán</strong></td><td>Puntas &amp; Repertorio Avanzado</td><td>Paris Opera Ballet School</td><td>25 años</td><td>Español, Francés, Italiano</td></tr>
+                        <tr><td><strong>Laura Benítez</strong></td><td>Danza Contemporánea &amp; Fitness</td><td>Conservatorio Superior de Danza Madrid</td><td>14 años</td><td>Español, Inglés</td></tr>
+                        <tr><td><strong>Diego Moreno</strong></td><td>Jazz Dance &amp; Musical Theatre</td><td>Broadway Dance Center (NYC)</td><td>16 años</td><td>Español, Inglés</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+  <section id="tabla-precios">
+            <h2>💰 Tarifas Mensuales</h2>
+            <p style="margin-bottom:15px;">Precios vigentes para el curso 2025/2026. Descuentos por hermanos y packs trimestrales disponibles.</p>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead><tr><th>Modalidad</th><th>Frecuencia</th><th>Precio mensual</th><th>Pack trimestral</th></tr></thead>
+                    <tbody>
+                        <tr><td>Clase individual</td><td>1 vez / semana</td><td>55</td><td>145 € (ahorra 20 €)</td></tr>
+                        <tr><td>Clase individual</td><td>2 veces / semana</td><td>90</td><td>240 € (ahorra 30 €)</td></tr>
+                        <tr><td>Clase individual</td><td>3 veces / semana</td><td>120</td><td>320 € (ahorra 40 €)</td></tr>
+                        <tr><td>Curso intensivo</td><td>4-5 veces / semana</td><td>155</td><td>420 € (ahorra 45 €)</td></tr>
+                        <tr><td>Clase suelta</td><td>Pago único</td><td colspan="2">18  por clase</td></tr>
+                    </tbody>
+                </table>
+            </div>
+    </section>
+
+        <section id="video-profe">
+            <h2>🎬 Clase magistral de ballet</h2>
+            <p style="margin-bottom:15px;">Observa una <strong>clase real de ballet avanzado</strong> con ejercicios de barra y centro, impartida por nuestra profesora Elena Durán.</p>
+            <div class="video-wrapper">
+                <iframe width="560" height="315" src="danza ballet video.mp4" title="Clase de ballet - ejercicios de barra" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="margin-top:8px; font-size:0.8rem; color:#888;">🎥 Video cortesía de&nbsp; danza ballet video.mp4</p>
+        </section>
+
+        <section id="audio-profe">
+          <h2>🎵 Música para ensayar</h2>
+            <p style="margin-bottom:12px;">Melodía de piano para acompañar tus ejercicios de calentamiento y práctica en casa.</p>
+            <div class="audio-wrapper">
+                <audio controls preload="metadata">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                    <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/Frederic_Chopin_-_Nocturne_in_E_flat_major_Op._9_No._2.ogg/Frederic_Chopin_-_Nocturne_in_E_flat_major_Op._9_No._2.ogg.mp3" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+                <p>🎹 <strong>Frédéric Chopin</strong> — <em>Nocturno en Mi bemol mayor, Op. 9 No. 2</em></p>
+                <p style="font-size:0.75rem; color:#999;">Fuente: SoundHelix / Wikimedia Commons (dominio público).</p>
+            </div>
+  </section>
+
+        <section id="resena">
+            <h2>⭐ Déjanos tu reseña</h2>
+            <p style="margin-bottom:18px;">Tu opinión es muy importante para nosotros. Cuéntanos tu experiencia en la academia.</p>
+            <form action="#" method="post">
+                <div>
+                    <label for="nombre-resena">👤 Tu nombre *</label>
+                  <input type="text" id="nombre-resena" name="nombre-resena" required>
+                </div>
+                <div>
+                    <label for="email-resena">📧 Correo electrónico</label>
+                  <input type="email" id="email-resena" name="email-resena">
+                </div>
+                <div>
+                    <label for="puntuacion">🌟 Puntuación *</label>
+                    <select id="puntuacion" name="puntuacion" required>
+                        <option value="">Selecciona estrellas...</option>
+                        <option value="5">⭐⭐⭐⭐⭐ — Excelente</option>
+                        <option value="4">⭐⭐⭐⭐ — Muy bueno</option>
+                        <option value="3">⭐⭐⭐ — Bueno</option>
+                        <option value="2">⭐⭐ — Regular</option>
+                        <option value="1">⭐ — Malo</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="clase-resena">🩰 Clase que cursaste</label>
+                    <select id="clase-resena" name="clase-resena">
+                        <option value="">Opcional...</option>
+                        <option value="ballet">Ballet Clásico</option>
+                        <option value="contemporaneo">Danza Contemporánea</option>
+                        <option value="jazz">Jazz Dance</option>
+                        <option value="puntas">Puntas & Repertorio</option>
+                        <option value="adultos">Ballet Adultos</option>
+                    </select>
+                </div>
+                <div class="campo-completo">
+                    <label for="comentario-resena">💬 Tu comentario *</label>
+                  <textarea id="comentario-resena" name="comentario-resena" required></textarea>
+                </div>
+                <button type="submit">✨ Enviar Reseña ✨</button>
+            </form>
+        </section>
+
+        <div style="text-align:center; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+            <a href="#inicio-profesores" class="btn-volver">⬆ Subir arriba</a>
+            <a href="file:///C:/Academia%20de%20danza/danza%20sub%201.html" class="btn-volver" style="background:var(--dorado); color:#fff; border-color:var(--dorado);">🏠 Ir a la página principal</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>Academia de Danza A49—Avenida Siempre Viva 742</p>
+        <p>+52 656 320 5660</p>
+        <p style="margin-top:6px;">
+            <a href="index.html">← Volver a la página de inicio</a> |
+        </p>
+</footer>
+</body>
+</html>
